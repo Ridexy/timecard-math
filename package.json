@@ -1,0 +1,25 @@
+{
+  "name": "timecard-math",
+  "version": "1.0.0",
+  "description": "Time card calculator library and CLI: hours worked, breaks, overnight shifts, daily and weekly overtime (FLSA 40h, California 8/12h) and gross pay. Zero dependencies. Powered by punchwise.xyz",
+  "keywords": ["time-card", "timecard", "timesheet", "time-calculator", "hours-calculator", "overtime", "overtime-calculator", "payroll", "flsa", "california-overtime", "work-hours", "cli"],
+  "homepage": "https://punchwise.xyz",
+  "repository": { "type": "git", "url": "git+https://github.com/Ridexy/timecard-math.git" },
+  "bugs": { "url": "https://github.com/Ridexy/timecard-math/issues" },
+  "license": "MIT",
+  "author": "PunchWise (https://punchwise.xyz)",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "bin": { "timecard-math": "bin/cli.js" },
+  "files": ["dist", "bin", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": { "typescript": "^5.6.3", "vitest": "^2.1.8" }
+}
